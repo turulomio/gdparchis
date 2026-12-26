@@ -29,15 +29,15 @@ Para evitar depender de la ubicación global de Godot (`~/.local/share/godot/exp
 
 ```
 templates/
-├── linux_release.x86_64 -> /usr/bin/godot
-├── linux_debug.x86_64   -> /usr/bin/godot
+├── linux_release.x86_64
+├── linux_debug.x86_64
 ├── windows_release_x86_64.exe
 ├── windows_debug_x86_64.exe
 ├── android_release.apk
 └── android_debug.apk
 ```
 
-* **Linux:** Se utiliza `/usr/bin/godot` enlazado como plantilla de exportación local.
+* **Linux:** Se incluyen las plantillas oficiales `linux_release.x86_64` y `linux_debug.x86_64` de Godot 4.7.2 en `templates/` (con sección ELF `pck` para incrustación en binario único).
 * **Windows:** Se incluyen las plantillas oficiales `windows_release_x86_64.exe` y `windows_debug_x86_64.exe` en `templates/`.
 * **Android:** Se incluyen las plantillas oficiales `android_release.apk` y `android_debug.apk` en `templates/`.
 
@@ -57,7 +57,7 @@ export_path="dist/Linux/gdparchis.x86_64"
 [preset.0.options]
 custom_template/debug="res://templates/linux_debug.x86_64"
 custom_template/release="res://templates/linux_release.x86_64"
-binary_format/embed_pck=false
+binary_format/embed_pck=true
 ```
 
 ### Preset 1 (Windows Desktop):
@@ -102,10 +102,10 @@ package/name="gdParchis"
   python3 management.py --export
   ```
 
-Los ejecutables y archivos `.pck` resultantes se generan en:
-* `dist/Linux/gdparchis-<VERSION>.x86_64`
-* `dist/Linux/gdparchis-<VERSION>.pck`
+Los ejecutables resultantes se generan en:
+* `dist/Linux/gdparchis-<VERSION>.x86_64` (binario único con `.pck` embebido)
 * `dist/Windows/gdparchis-<VERSION>.exe`
+* `dist/Android/gdparchis-<VERSION>.apk`
 
 ---
 
