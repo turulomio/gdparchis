@@ -26,6 +26,7 @@ var _game_over_triggered: bool = false
 ## @param what Notification type identifier.
 func _notification(what: int):
 	if what == NOTIFICATION_WM_GO_BACK_REQUEST:
+		Globals.play_ui_click()
 		for player in self.board().players():
 			if player.plays:
 				player.dice().historical_report()
@@ -410,6 +411,7 @@ func _process(delta: float) -> void:
 
 	# Handle exit key shortcut back to main menu
 	if Input.is_action_just_pressed("exit"):
+		Globals.play_ui_click()
 		if self.board():
 			for player in self.board().players():
 				if player.plays:

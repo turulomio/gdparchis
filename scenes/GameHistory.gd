@@ -225,6 +225,7 @@ func _input(event: InputEvent) -> void:
 
 ## Return button click handler navigating back to Main.tscn.
 func _on_Return_pressed():
+	Globals.play_ui_click()
 	get_tree().change_scene_to_file.call_deferred("res://scenes/Main.tscn")
 
 

@@ -360,6 +360,7 @@ func _on_Credits_pressed():
 ## @param _event InputEvent object.
 func _input(_event):
 	if _event.is_action_pressed("exit"):
+		_play_click()
 		get_viewport().set_input_as_handled()
 		print("Exiting from gdParchis due to exit action")
 		get_tree().quit()

@@ -41,6 +41,7 @@ func _exit_tree() -> void:
 
 ## Play button click handler saving player selections into Globals.game_data and launching GameDiceStart.tscn.
 func _on_Button_pressed():
+	Globals.play_ui_click()
 	var i = 0
 	for node in self.nodes():
 		if i < Globals.game_data.players.size():
@@ -87,4 +88,5 @@ func resize():
 
 ## Return button handler navigating back to Main.tscn.
 func _on_button_return_pressed():
+	Globals.play_ui_click()
 	get_tree().change_scene_to_file.call_deferred("res://scenes/Main.tscn")

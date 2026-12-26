@@ -13,8 +13,9 @@ func _ready():
 			close_btn.pressed.connect(hide_popup)
 
 
-## Hides popup dialog window.
+## Hides popup dialog window and plays UI click feedback.
 func hide_popup():
+	Globals.play_ui_click()
 	self.hide()
 
 
