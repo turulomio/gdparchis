@@ -70,8 +70,8 @@ if args.play is True:
     system("godot --audio-driver PulseAudio")
 
 if args.test is True:
-    # Import all project assets first in headless mode to populate .godot/imported/
-    system("godot --headless --editor --quit")
+    # Import all project assets synchronously in headless mode to populate .godot/imported/ and UIDs
+    system("godot --headless --import")
     # Run automated GDScript test suite and code coverage report
     ret = system("godot --headless res://tests/test_runner.tscn")
     if ret != 0:

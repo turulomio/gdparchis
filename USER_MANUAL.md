@@ -87,6 +87,11 @@ Before moving pieces on the board:
 - If all 4 pieces of a player are out of home, rolling a **6** advances a piece **7 squares**.
 - Rolling three consecutive 6s penalizes the player by sending the last moved piece back to home (unless it has entered the final safe ramp).
 
+### Winning the Match & Victory Celebration
+- The first player to bring all 4 pieces into their final goal square wins the match.
+- **Victory Celebration Overlay (`VictoryCelebration.tscn`):** Freezes the match timer at the exact winning time for accurate Match History logging and displays a full-screen celebration with colorful falling streamers, confetti, and side cannons over the board alongside the localized winner banner (`"Player <Name> wins"`) and victory fanfare.
+- **Returning to Main Menu:** The celebration stays active indefinitely until the user clicks (or taps on mobile) to return to the Main Menu.
+
 ---
 
 ## 4. Board Square Types
