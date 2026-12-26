@@ -1,0 +1,208 @@
+[gd_scene load_steps=11 format=3 uid="uid://c8victrystrm1"]
+
+[ext_resource type="Script" path="res://scenes/VictoryCelebration.gd" id="1_script"]
+[ext_resource type="Theme" uid="uid://be25la3s3qsje" path="res://themes/Freshman.tres" id="2_theme"]
+[ext_resource type="AudioStream" uid="uid://cs3nhgrntfgbe" path="res://sounds/win.wav" id="3_win_sound"]
+
+[sub_resource type="Gradient" id="Gradient_ribbon_gloss"]
+offsets = PackedFloat32Array(0, 0.35, 0.5, 0.65, 1)
+colors = PackedColorArray(0.85, 0.85, 0.85, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.9, 0.9, 0.9, 1, 0.78, 0.78, 0.78, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_ribbon_long"]
+gradient = SubResource("Gradient_ribbon_gloss")
+width = 10
+height = 46
+fill_from = Vector2(0, 0)
+fill_to = Vector2(1, 0.3)
+
+[sub_resource type="Gradient" id="Gradient_party_colors"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.125, 0.25, 0.375, 0.5, 0.625, 0.75, 0.875)
+colors = PackedColorArray(1, 0.84, 0.05, 1, 0.95, 0.18, 0.24, 1, 0.12, 0.56, 1, 1, 0.18, 0.84, 0.32, 1, 1, 0.24, 0.72, 1, 1, 0.52, 0.08, 1, 0.08, 0.9, 0.95, 1, 0.68, 0.3, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_ribbon_wide"]
+gradient = SubResource("Gradient_ribbon_gloss")
+width = 16
+height = 34
+fill_from = Vector2(0, 0)
+fill_to = Vector2(1, 0.4)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_confetti"]
+gradient = SubResource("Gradient_ribbon_gloss")
+width = 12
+height = 12
+fill_from = Vector2(0, 0)
+fill_to = Vector2(1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_victory_panel"]
+content_margin_left = 48.0
+content_margin_top = 28.0
+content_margin_right = 48.0
+content_margin_bottom = 28.0
+bg_color = Color(0.06, 0.08, 0.13, 0.88)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(1, 0.82, 0.2, 0.95)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+shadow_color = Color(0, 0, 0, 0.6)
+shadow_size = 18
+shadow_offset = Vector2(0, 8)
+
+[node name="VictoryCelebration" type="CanvasLayer"]
+layer = 20
+script = ExtResource("1_script")
+
+[node name="Backdrop" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.03, 0.04, 0.08, 0.35)
+
+[node name="ParticlesRoot" type="Node2D" parent="."]
+
+[node name="StreamersLong" type="CPUParticles2D" parent="ParticlesRoot"]
+position = Vector2(960, -40)
+amount = 100
+texture = SubResource("GradientTexture2D_ribbon_long")
+lifetime = 6.0
+preprocess = 2.5
+emission_shape = 3
+emission_rect_extents = Vector2(1000, 20)
+direction = Vector2(0, 1)
+spread = 22.0
+gravity = Vector2(0, 120)
+initial_velocity_min = 90.0
+initial_velocity_max = 220.0
+angular_velocity_min = -240.0
+angular_velocity_max = 240.0
+tangential_accel_min = -35.0
+tangential_accel_max = 35.0
+damping_min = 5.0
+damping_max = 18.0
+angle_min = -180.0
+angle_max = 180.0
+scale_amount_min = 0.7
+scale_amount_max = 1.35
+color_initial_ramp = SubResource("Gradient_party_colors")
+
+[node name="StreamersCurled" type="CPUParticles2D" parent="ParticlesRoot"]
+position = Vector2(960, -30)
+amount = 75
+texture = SubResource("GradientTexture2D_ribbon_wide")
+lifetime = 6.5
+preprocess = 2.5
+emission_shape = 3
+emission_rect_extents = Vector2(1000, 20)
+direction = Vector2(0, 1)
+spread = 28.0
+gravity = Vector2(0, 95)
+initial_velocity_min = 70.0
+initial_velocity_max = 180.0
+angular_velocity_min = -320.0
+angular_velocity_max = 320.0
+tangential_accel_min = -50.0
+tangential_accel_max = 50.0
+damping_min = 6.0
+damping_max = 20.0
+angle_min = -180.0
+angle_max = 180.0
+scale_amount_min = 0.65
+scale_amount_max = 1.25
+color_initial_ramp = SubResource("Gradient_party_colors")
+
+[node name="ConfettiSquares" type="CPUParticles2D" parent="ParticlesRoot"]
+position = Vector2(960, -20)
+amount = 90
+texture = SubResource("GradientTexture2D_confetti")
+lifetime = 5.5
+preprocess = 2.0
+emission_shape = 3
+emission_rect_extents = Vector2(1000, 20)
+direction = Vector2(0, 1)
+spread = 35.0
+gravity = Vector2(0, 130)
+initial_velocity_min = 80.0
+initial_velocity_max = 210.0
+angular_velocity_min = -400.0
+angular_velocity_max = 400.0
+angle_min = -180.0
+angle_max = 180.0
+scale_amount_min = 0.6
+scale_amount_max = 1.3
+color_initial_ramp = SubResource("Gradient_party_colors")
+
+[node name="SideCannonLeft" type="CPUParticles2D" parent="ParticlesRoot"]
+position = Vector2(40, 1040)
+amount = 45
+texture = SubResource("GradientTexture2D_ribbon_long")
+lifetime = 4.0
+preprocess = 1.0
+direction = Vector2(0.55, -1)
+spread = 24.0
+gravity = Vector2(0, 360)
+initial_velocity_min = 680.0
+initial_velocity_max = 980.0
+angular_velocity_min = -320.0
+angular_velocity_max = 320.0
+angle_min = -180.0
+angle_max = 180.0
+scale_amount_min = 0.8
+scale_amount_max = 1.4
+color_initial_ramp = SubResource("Gradient_party_colors")
+
+[node name="SideCannonRight" type="CPUParticles2D" parent="ParticlesRoot"]
+position = Vector2(1880, 1040)
+amount = 45
+texture = SubResource("GradientTexture2D_ribbon_long")
+lifetime = 4.0
+preprocess = 1.0
+direction = Vector2(-0.55, -1)
+spread = 24.0
+gravity = Vector2(0, 360)
+initial_velocity_min = 680.0
+initial_velocity_max = 980.0
+angular_velocity_min = -320.0
+angular_velocity_max = 320.0
+angle_min = -180.0
+angle_max = 180.0
+scale_amount_min = 0.8
+scale_amount_max = 1.4
+color_initial_ramp = SubResource("Gradient_party_colors")
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="VictoryPanel" type="PanelContainer" parent="CenterContainer"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_victory_panel")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/VictoryPanel"]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="WinnerLabel" type="Label" parent="CenterContainer/VictoryPanel/VBoxContainer"]
+layout_mode = 2
+theme = ExtResource("2_theme")
+theme_override_colors/font_color = Color(1, 0.88, 0.25, 1)
+theme_override_constants/outline_size = 14
+theme_override_font_sizes/font_size = 64
+text = "Player 1 wins"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="WinSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_win_sound")

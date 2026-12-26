@@ -376,17 +376,11 @@ func on_clicked():
 		if has_eaten_before == true or has_eaten_after == true:
 			self.player().extra_moves.append(20)
 		
-		# Check victory condition
+		# Check victory condition using unified GameBase.check_game_over() handler
 		if self.player().has_won():
-			$Won.play()
 			if self.game() != null:
-				var elapsed = self.game().elapsed_time if "elapsed_time" in self.game() else 0.0
-				Globals.add_game_history_entry(elapsed, self.player(), self.board())
-			$FloatingText.show_text(tr("Player {0} wins").format([self.player().playername]), self.player().color)
-			await $FloatingText.text_disappear
-			
-			get_tree().change_scene_to_file.call_deferred("res://scenes/Main.tscn")
-			return
+				if await self.game().check_game_over():
+					return
 			
 		# Award +10 extra moves and display floating text for reaching the final goal square
 		if self.square().type == Globals.eSquareTypes.END:

@@ -1,6 +1,8 @@
 extends Node3D
 class_name GameBase
 
+const VICTORY_CELEBRATION_SCENE: PackedScene = preload("res://scenes/VictoryCelebration.tscn")
+
 @onready var OrCamera = $Camera if has_node("Camera") else null
 @onready var OrPopup = $Popup if has_node("Popup") else null
 
@@ -17,6 +19,7 @@ var _touch_press_time: float = 0.0
 var _is_touch_dragging: bool = false
 var elapsed_time: float = 0.0
 var _timer_label: Label = null
+var _game_over_triggered: bool = false
 
 
 ## System notification handler for Android back button (Escape key emulation).
@@ -201,23 +204,33 @@ func handle_object_right_click(object):
 		OrPopup.set_text(object.historical_report(), tr("Dice History Report"))
 
 
-## Evaluates if any active player has won and triggers the game victory completion sequence.
+## Evaluates if any active player has won and triggers the unified victory celebration sequence.
+## Records match history, launches the falling-streamers VictoryCelebration scene, and returns to Main.
 ## @return True if a winner was confirmed and game transition initiated.
 func check_game_over() -> bool:
+	# Prevent duplicate victory triggers if already handling game over
+	if _game_over_triggered:
+		return true
+
 	if not self.board():
 		return false
 		
 	for player in self.board().players_than_plays():
 		if player.has_won():
-			Globals.add_game_history_entry(self.game_start_time, player, self.board())
-			var debug_lbl = get_node_or_null("DebugFloatingText")
-			if debug_lbl:
-				debug_lbl.show_text(tr("Player {0} wins").format([player.playername]), player.color)
-				await debug_lbl.text_disappear
+			_game_over_triggered = true
+
+			# Record match duration and winner in persistent game history
+			Globals.add_game_history_entry(self.elapsed_time, player, self.board())
+
+			# Instantiate and display the colorful falling streamers victory celebration scene
+			var celebration = VICTORY_CELEBRATION_SCENE.instantiate()
+			add_child(celebration)
+			celebration.start_celebration(player.playername, player.color)
+			await celebration.celebration_finished
 			
 			print("Registering end of game:")	
 			var fields = {
-				"game_uuid": Globals.game_data.game_uuid,
+				"game_uuid": Globals.game_data.get("game_uuid", "") if Globals.game_data is Dictionary else "",
 				"human_won": not player.ia,
 			}
 			print(fields)
