@@ -2,18 +2,16 @@
 extends CanvasLayer
 class_name VictoryCelebration
 
-## Emitted when the victory celebration animation finishes or is dismissed by the user.
+## Emitted when the user clicks to dismiss the victory celebration.
 signal celebration_finished
 
-## Total duration (in seconds) the celebration stays on screen before automatically finishing.
-@export var celebration_duration: float = 4.5
-
-## Minimum time (in seconds) before the user can click or press a key to skip the celebration.
-@export var allow_skip_after: float = 1.2
+## Minimum time (in seconds) before a click or tap can dismiss the celebration, preventing accidental instant dismissal.
+@export var allow_click_after: float = 0.5
 
 @onready var _backdrop: ColorRect = $Backdrop
 @onready var _victory_panel: PanelContainer = $CenterContainer/VictoryPanel
 @onready var _winner_label: Label = $CenterContainer/VictoryPanel/VBoxContainer/WinnerLabel
+@onready var _click_hint_label: Label = $CenterContainer/VictoryPanel/VBoxContainer/ClickHintLabel
 @onready var _win_sound: AudioStreamPlayer = $WinSound
 @onready var _streamers_long: CPUParticles2D = $ParticlesRoot/StreamersLong
 @onready var _streamers_curled: CPUParticles2D = $ParticlesRoot/StreamersCurled
@@ -53,45 +51,42 @@ func _check_standalone_preview() -> void:
 			_win_sound.play()
 
 
-## Updates elapsed celebration timer and triggers completion when duration expires.
+## Updates elapsed celebration timer used for the initial click grace period.
+## The celebration continues indefinitely until the user clicks or taps the screen.
 ## @param delta Frame time delta in seconds.
 ## @return void
 func _process(delta: float) -> void:
 	if Engine.is_editor_hint() or not _is_running or _is_finishing:
 		return
 
-	# Advance celebration timer and auto-finish once celebration_duration elapses
+	# Track elapsed time to enforce the short click grace period
 	_elapsed += delta
-	if _elapsed >= celebration_duration:
-		_finish_celebration()
 
 
-## Handles mouse click, touch, or keyboard input to optionally skip the celebration after the grace period.
+## Handles mouse click or touch screen press to dismiss the celebration after the grace period.
 ## @param event Incoming input event.
 ## @return void
 func _input(event: InputEvent) -> void:
 	if Engine.is_editor_hint() or not _is_running or _is_finishing:
 		return
 
-	# Allow dismissing the celebration after allow_skip_after seconds
-	if _elapsed < allow_skip_after:
+	# Ignore accidental clicks during the initial grace period
+	if _elapsed < allow_click_after:
 		return
 
-	var should_skip: bool = false
+	var is_click: bool = false
 	if event is InputEventMouseButton and event.pressed:
-		should_skip = true
+		is_click = true
 	elif event is InputEventScreenTouch and event.pressed:
-		should_skip = true
-	elif event is InputEventKey and event.pressed and not event.echo:
-		should_skip = true
+		is_click = true
 
-	if should_skip:
+	if is_click:
 		get_viewport().set_input_as_handled()
 		_finish_celebration()
 
 
 ## Starts the full victory celebration sequence for a winning player.
-## Configures the winner banner text/color, plays the win fanfare, and begins the countdown.
+## Configures the winner banner text/color, plays the win fanfare, and waits indefinitely for a click.
 ## @param winner_name Display name of the winning player.
 ## @param winner_color Theme color of the winning player.
 ## @return void
@@ -106,6 +101,10 @@ func start_celebration(winner_name: String, winner_color: Color) -> void:
 	if _winner_label != null:
 		_winner_label.text = tr("Player {0} wins").format([winner_name])
 		_winner_label.add_theme_color_override("font_color", winner_color)
+
+	# Update localized click-to-continue hint
+	if _click_hint_label != null:
+		_click_hint_label.text = tr("Click to continue")
 
 	# Ensure all streamer and confetti emitters are actively emitting
 	_set_all_emitters_emitting(true)

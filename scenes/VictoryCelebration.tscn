@@ -204,5 +204,15 @@ text = "Player 1 wins"
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="ClickHintLabel" type="Label" parent="CenterContainer/VictoryPanel/VBoxContainer"]
+layout_mode = 2
+theme = ExtResource("2_theme")
+theme_override_colors/font_color = Color(0.95, 0.92, 0.8, 0.85)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 24
+text = "Click to continue"
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="WinSound" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("3_win_sound")

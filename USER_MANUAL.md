@@ -90,7 +90,7 @@ Before moving pieces on the board:
 ### Winning the Match & Victory Celebration
 - The first player to bring all 4 pieces into their final goal square wins the match.
 - **Victory Celebration Overlay (`VictoryCelebration.tscn`):** Displays a full-screen celebration with colorful falling streamers, confetti, and side cannons over the board alongside the localized winner banner (`"Player <Name> wins"`) and victory fanfare.
-- **Returning to Main Menu:** The celebration automatically transitions back to the Main Menu after a few seconds, or can be dismissed earlier by clicking, tapping, or pressing any key.
+- **Returning to Main Menu:** The celebration stays active indefinitely until the user clicks (or taps on mobile) to return to the Main Menu.
 
 ---
 
