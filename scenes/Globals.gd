@@ -646,3 +646,18 @@ func fade_to_scene(tree: SceneTree, target_path: String, duration: float = 0.35)
 	await tween_in.finished
 	
 	canvas.queue_free()
+
+
+var _ui_click_player: AudioStreamPlayer = null
+
+
+## Plays a subtle UI button click sound from the persistent Globals autoload node so scene changes do not cut it off.
+## @return void
+func play_ui_click() -> void:
+	# Lazily initialize persistent AudioStreamPlayer attached to Globals
+	if _ui_click_player == null:
+		_ui_click_player = AudioStreamPlayer.new()
+		_ui_click_player.stream = preload("res://sounds/click.wav")
+		_ui_click_player.volume_db = -6.0
+		add_child(_ui_click_player)
+	_ui_click_player.play()

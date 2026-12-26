@@ -194,6 +194,7 @@ func position_pivots_from_ui() -> void:
 
 ## Button handler navigating back to Main.tscn menu.
 func _on_back_pressed() -> void:
+	Globals.play_ui_click()
 	get_tree().change_scene_to_file.call_deferred("res://scenes/Main.tscn")
 
 

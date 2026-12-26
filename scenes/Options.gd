@@ -57,6 +57,7 @@ func _exit_tree() -> void:
 
 ## Return button click handler saving settings to disk and returning to Main.tscn.
 func _on_Return_pressed():
+	Globals.play_ui_click()
 	Globals.save_settings()
 	get_tree().change_scene_to_file.call_deferred("res://scenes/Main.tscn")
 
@@ -72,6 +73,7 @@ func _input(event: InputEvent):
 ## Checkbox toggle handler for FullScreen window mode setting.
 ## @param button_pressed Boolean state.
 func _on_FullScreen_toggled(button_pressed):
+	Globals.play_ui_click()
 	Globals.settings["full_screen"] = button_pressed
 	Globals.set_window_mode_fullscreen(button_pressed)
 	Globals.save_settings()
@@ -89,6 +91,7 @@ func resize():
 ## Checkbox toggle handler for Automatic Dice roll setting.
 ## @param button_pressed Boolean state.
 func _on_AutomaticDice_toggled(button_pressed):
+	Globals.play_ui_click()
 	Globals.settings["automatic"] = button_pressed
 	Globals.save_settings()
 
@@ -103,6 +106,7 @@ func _on_Autosaves_text_changed(new_text):
 ## OptionButton selection handler for game difficulty setting.
 ## @param index Selected item index.
 func _on_Difficulty_item_selected(index):
+	Globals.play_ui_click()
 	Globals.settings["difficulty"] = index
 	Globals.save_settings()
 
@@ -110,6 +114,7 @@ func _on_Difficulty_item_selected(index):
 ## OptionButton selection handler for application display language.
 ## @param index Selected language index.
 func _on_Language_item_selected(index):
+	Globals.play_ui_click()
 	Globals.settings["language"] = index
 	Globals.change_language(Globals.settings["language"])
 	Globals.save_settings()
@@ -121,3 +126,4 @@ func _on_Sound_toggled(button_pressed):
 	Globals.settings["sound"] = button_pressed
 	AudioServer.set_bus_mute(AudioServer.get_bus_index("Master"), not button_pressed)
 	Globals.save_settings()
+	Globals.play_ui_click()

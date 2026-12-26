@@ -190,22 +190,15 @@ layout_toggle_enabled = false
 
 [node name="Click" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("4")
+volume_db = -6.0
 
-[connection signal="mouse_entered" from="UI/Control/MarginContainer/VBoxContainer2/VBoxContainer/Players3" to="." method="_on_Players3_mouse_entered"]
 [connection signal="pressed" from="UI/Control/MarginContainer/VBoxContainer2/VBoxContainer/Players3" to="." method="_on_Players3_pressed"]
-[connection signal="mouse_entered" from="UI/Control/MarginContainer/VBoxContainer2/VBoxContainer/Players4" to="." method="_on_Players4_mouse_entered"]
 [connection signal="pressed" from="UI/Control/MarginContainer/VBoxContainer2/VBoxContainer/Players4" to="." method="_on_Players4_pressed"]
-[connection signal="mouse_entered" from="UI/Control/MarginContainer/VBoxContainer2/VBoxContainer/Load" to="." method="_on_Load_mouse_entered"]
 [connection signal="pressed" from="UI/Control/MarginContainer/VBoxContainer2/VBoxContainer/Load" to="." method="_on_Load_pressed"]
-[connection signal="mouse_entered" from="UI/Control/MarginContainer/VBoxContainer2/VBoxContainer/History" to="." method="_on_History_mouse_entered"]
 [connection signal="pressed" from="UI/Control/MarginContainer/VBoxContainer2/VBoxContainer/History" to="." method="_on_History_pressed"]
-[connection signal="mouse_entered" from="UI/Control/MarginContainer/VBoxContainer2/VBoxContainer/Controls" to="." method="_on_Controls_mouse_entered"]
 [connection signal="pressed" from="UI/Control/MarginContainer/VBoxContainer2/VBoxContainer/Controls" to="." method="_on_Controls_pressed"]
-[connection signal="mouse_entered" from="UI/Control/MarginContainer/VBoxContainer2/VBoxContainer/Options" to="." method="_on_Options_mouse_entered"]
 [connection signal="pressed" from="UI/Control/MarginContainer/VBoxContainer2/VBoxContainer/Options" to="." method="_on_Options_pressed"]
-[connection signal="mouse_entered" from="UI/Control/MarginContainer/VBoxContainer2/VBoxContainer/Credits" to="." method="_on_Credits_mouse_entered"]
 [connection signal="pressed" from="UI/Control/MarginContainer/VBoxContainer2/VBoxContainer/Credits" to="." method="_on_Credits_pressed"]
-[connection signal="mouse_entered" from="UI/Control/MarginContainer/VBoxContainer2/VBoxContainer/Exit" to="." method="_on_Exit_mouse_entered"]
 [connection signal="pressed" from="UI/Control/MarginContainer/VBoxContainer2/VBoxContainer/Exit" to="." method="_on_Exit_pressed"]
 [connection signal="gui_input" from="UI/Control/MarginContainer/VBoxContainer2/HBoxContainer/UpdateStatus" to="." method="_on_UpdateStatus_gui_input"]
 [connection signal="gui_input" from="UI/Control/MarginContainer/VBoxContainer2/HBoxContainer/Github" to="." method="_on_Github_gui_input"]

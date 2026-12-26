@@ -76,31 +76,33 @@ func set_playername(s):
 		$HBoxContainer/PlayerName.text = s
 
 
-## Setter for plays boolean flag. Updates UI CheckButton control.
+## Setter for plays boolean flag. Updates UI CheckButton control without emitting toggle audio.
 ## @param b Boolean flag.
 func set_plays(b):
 	plays = b
 	if has_node("HBoxContainer/Plays"):
-		$HBoxContainer/Plays.set_pressed(b)
+		$HBoxContainer/Plays.set_pressed_no_signal(b)
 
 
-## Setter for IA boolean flag. Updates UI CheckButton control.
+## Setter for IA boolean flag. Updates UI CheckButton control without emitting toggle audio.
 ## @param b Boolean flag.
 func set_ia(b):
 	ia = b
 	if has_node("HBoxContainer/IA"):
-		$HBoxContainer/IA.set_pressed(b)
+		$HBoxContainer/IA.set_pressed_no_signal(b)
 
 
 ## Checkbox toggle handler for Plays setting.
 ## @param button_pressed Boolean state.
 func _on_Plays_toggled(button_pressed):
+	Globals.play_ui_click()
 	set_plays(button_pressed)
 
 
 ## Checkbox toggle handler for IA AI setting.
 ## @param button_pressed Boolean state.
 func _on_IA_toggled(button_pressed):
+	Globals.play_ui_click()
 	set_ia(button_pressed)
 
 
