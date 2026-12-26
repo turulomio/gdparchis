@@ -23,7 +23,7 @@ jobs:
 
       - name: Install Godot Engine 4.7.1 Headless & Blender
         run: |
-          sudo apt-get update && sudo apt-get install -y wget unzip blender
+          sudo apt-get update && sudo apt-get install -y wget unzip blender python3-numpy
           wget https://github.com/godotengine/godot/releases/download/4.7.1-stable/Godot_v4.7.1-stable_linux.x86_64.zip || wget https://github.com/godotengine/godot-builds/releases/download/4.7.1-stable/Godot_v4.7.1-stable_linux.x86_64.zip || wget https://github.com/godotengine/godot/releases/download/4.3-stable/Godot_v4.3-stable_linux.x86_64.zip
           unzip Godot_v*.zip
           sudo mv Godot_v*_linux.x86_64 /usr/local/bin/godot
