@@ -21,13 +21,22 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Install Godot Engine 4.7.1 Headless
+      - name: Install Godot Engine 4.7.1 Headless & Blender
         run: |
-          sudo apt-get update && sudo apt-get install -y wget unzip
+          sudo apt-get update && sudo apt-get install -y wget unzip blender
           wget https://github.com/godotengine/godot/releases/download/4.7.1-stable/Godot_v4.7.1-stable_linux.x86_64.zip || wget https://github.com/godotengine/godot-builds/releases/download/4.7.1-stable/Godot_v4.7.1-stable_linux.x86_64.zip || wget https://github.com/godotengine/godot/releases/download/4.3-stable/Godot_v4.3-stable_linux.x86_64.zip
           unzip Godot_v*.zip
           sudo mv Godot_v*_linux.x86_64 /usr/local/bin/godot
           sudo chmod +x /usr/local/bin/godot
+          mkdir -p "$HOME/.config/godot"
+          cat << 'EOF' > "$HOME/.config/godot/editor_settings-4.7.tres"
+          [gd_resource type="EditorSettings" format=3]
+
+          [resource]
+          filesystem/import/blender/blender_path = "/usr/bin/blender"
+          filesystem/import/blender/blender3_path = "/usr/bin/blender"
+          EOF
+          cp "$HOME/.config/godot/editor_settings-4.7.tres" "$HOME/.config/godot/editor_settings-4.tres"
 
       - name: Run Test Suite & Generate Coverage Report
         run: |
