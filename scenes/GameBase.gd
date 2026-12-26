@@ -217,9 +217,11 @@ func check_game_over() -> bool:
 		
 	for player in self.board().players_than_plays():
 		if player.has_won():
+			# Freeze match timer immediately upon victory and refresh HUD display
 			_game_over_triggered = true
+			update_timer_ui()
 
-			# Record match duration and winner in persistent game history
+			# Record frozen match duration and winner in persistent game history
 			Globals.add_game_history_entry(self.elapsed_time, player, self.board())
 
 			# Instantiate and display the colorful falling streamers victory celebration scene
@@ -373,13 +375,15 @@ func change_current_player():
 			self.current_player.dice().on_clicked()
 
 
-## Common frame process loop handling mouse clicks, camera zoom, sound toggle, and exit navigation.
+## Common frame process loop handling match timer, mouse clicks, camera zoom, sound toggle, and exit navigation.
 ## @param delta Frame time delta.
 func _process(delta: float) -> void:
-	self.elapsed_time += delta
-	update_timer_ui()
+	# Advance match timer only while gameplay is active; freeze once game over is triggered
+	if not _game_over_triggered:
+		self.elapsed_time += delta
+		update_timer_ui()
 
-	if Input.is_action_just_pressed("left_click"):
+	if not _game_over_triggered and Input.is_action_just_pressed("left_click"):
 		var object = get_object_under_mouse()
 		if Input.is_key_pressed(KEY_SHIFT):
 			handle_object_right_click(object)
