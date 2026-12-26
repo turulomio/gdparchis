@@ -16,8 +16,8 @@ Release Date: {0},Release Date: {0},Fecha de la versión: {0},Date de la version
 Lead Developer: {0},Lead Developer: {0},Desarrollo: {0},Développement: {0}
 Engine: {0},Engine: {0},Motor de juego: {0},Moteur de jeu: {0}
 License: {0},License: {0},Licencia: {0},Licence: {0}
-Android Back Button / Gesture: Back to Main Menu / Exit,Android Back Button / Gesture: Back to Main Menu / Exit,Boton Atrás / Gesto Android: Volver al menú principal / Salir,Bouton Retour / Geste Android: Retour au menu principal / Quitter
-Long Press on Background: Toggle Sound ON / OFF,Long Press on Background: Toggle Sound ON / OFF,Pulsación prolongada en fondo: Alternar sonido activado / desactivado,Pression prolongée sur el fond: Basculer le son activé / désactivé
+Android Back Button / Gesture: Back to Main Menu / Exit,Android Back Button / Gesture: Back to Main Menu / Exit,Botón Atrás / Gesto Android: Volver al menú principal / Salir,Bouton Retour / Geste Android: Retour au menu principal / Quitter
+Long Press on Background: Toggle Sound ON / OFF,Long Press on Background: Toggle Sound ON / OFF,Pulsación prolongada en fondo: Alternar sonido activado / desactivado,Pression prolongée sur le fond: Basculer le son activé / désactivé
 Long Press on Piece / Dice: View Info Popup,Long Press on Piece / Dice: View Info Popup,Pulsación prolongada en ficha / dado: Ver ventana de información,Pression prolongée sur pion / dé: Afficher les infos
 Tap Screen: Roll Dice / Select Piece to Move,Tap Screen: Roll Dice / Select Piece to Move,Tocar la pantalla: Tirar dado / Seleccionar ficha a mover,Toucher l'écran: Lancer le dé / Sélectionner un pion à déplacer
 Touch Drag: Rotate 3D Board Camera,Touch Drag: Rotate 3D Board Camera,Arrastrar con el dedo: Rotar tablero 3D,Glisser avec le doigt: Faire pivoter le plateau 3D
@@ -56,7 +56,7 @@ No games logged yet,No games logged yet,No hay partidas registradas aún,Aucune 
 Normal,Normal,Normal,Normal
 Person,Person,Persona,Personne
 Piece in goal! +10 moves,Piece in goal! +10 moves,¡Ficha en meta! +10 movimientos,Pion au but! +10 déplacements
-Player {0} starts,Player {0} starts,El jugador {0} comienza,Le jugador {0} commence
+Player {0} starts,Player {0} starts,El jugador {0} comienza,Le joueur {0} commence
 Player {0} wins,Player {0} wins,El jugador {0} gana,Le jugador {0} gagne
 Players Selection,Players Selection,Selección de jugadores,Sélection de joueurs
 players board,players board,jugadores tablero,joueurs plateau
@@ -64,10 +64,10 @@ Plays?,Plays?,¿Juega?,Joue?
 Recovering dice,Recovering dice,Recuperando el dado,Récupération du dé
 Return,Return,Volver,Retour
 Settings,Settings,Configuración,Paramètres
-Shift + F1: Yellow Player Camera View (Floor Level),Shift + F1: Yellow Player Camera View (Floor Level),Shift + F1: Vista a nivel de suelo del jugador amarillo,Shift + F1: Vue niveau du sol jugador jaune
+Shift + F1: Yellow Player Camera View (Floor Level),Shift + F1: Yellow Player Camera View (Floor Level),Shift + F1: Vista a nivel de suelo del jugador amarillo,Shift + F1: Vue niveau du sol joueur jaune
 Shift + F2: Blue Player Camera View (Floor Level),Shift + F2: Blue Player Camera View (Floor Level),Shift + F2: Vista a nivel de suelo del jugador azul,Shift + F2: Vue niveau du sol joueur bleu
-Shift + F3: Red Player Camera View (Floor Level),Shift + F3: Red Player Camera View (Floor Level),Shift + F3: Vista a nivel de suelo del jugador rojo,Shift + F3: Vue niveau du sol jugador rouge
-Shift + F4: Green Player Camera View (Floor Level),Shift + F4: Green Player Camera View (Floor Level),Shift + F4: Vista a nivel de suelo del jugador verde,Shift + F4: Vue niveau du sol jugador vert
+Shift + F3: Red Player Camera View (Floor Level),Shift + F3: Red Player Camera View (Floor Level),Shift + F3: Vista a nivel de suelo del jugador rojo,Shift + F3: Vue niveau du sol joueur rouge
+Shift + F4: Green Player Camera View (Floor Level),Shift + F4: Green Player Camera View (Floor Level),Shift + F4: Vista a nivel de suelo del jugador verde,Shift + F4: Vue niveau du sol joueur vert
 Sound,Sound,Sonido,Son
 Sound OFF,Sound OFF,Sonido desactivado,Son désactivé
 Sound ON,Sound ON,Sonido activado,Son activé
@@ -78,7 +78,7 @@ Tree sixes: You're lucky you are in the final ramp,Tree sixes: You're lucky you 
 Tree sixes: You're lucky you can't move,Tree sixes: You're lucky you can't move,Tres seises: Tienes suerte de no poder mover,Trois six: Vous avez de la chance de ne pas pouvoir bouger
 Tree sixes: too fast too young,Tree sixes: too fast too young,Tres seises: A casa la ficha,Trois six: Retour à la maison
 Up to date,Up to date,Actualizado,À jour
-Upps, I did it again,Upps, I did it again,Upps, lo hice otra vez,Oups, je l'ai encore fait
+"Upps, I did it again","Upps, I did it again","Upps, lo hice otra vez","Oups, je l'ai encore fait"
 User name,User name,Nombre de usuario,Nom d'utilisateur
 " Version: {0}"," Version: {0}"," Versión: {0}"," Version: {0}"
 Wheel Down / Key -: Zoom Camera Out,Wheel Down / Key -: Zoom Camera Out,Rueda abajo / Tecla -: Alejar cámara,Molette bas / Touche -: Zoom arrière caméra
@@ -97,7 +97,7 @@ Can move,Can move,Puede mover,Peut bouger
 Can eat before,Can eat before,Puede comer antes,Peut manger avant
 Can eat after,Can eat after,Puede comer después,Peut manger après
 Threats after move,Threats after move,Amenazas tras mover,Menaces après déplacement
-Piece Details,Piece Details,Detalles de la ficha,Détails del pion
+Piece Details,Piece Details,Detalles de la ficha,Détails du pion
 Safe,Safe,Segura,Sécurisée
 Yes,Yes,Sí,Oui
 No,No,No,Non

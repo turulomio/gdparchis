@@ -50,7 +50,7 @@ if args.procedure is True:
     # Display step-by-step release checklist procedures
     procedures = [
         "Change version and version date in Globals.gd",
-        "Update changelog in README.md",
+        "Run management --procedure again",
         "Improve translations",
         "Run management --test",
         "Run management --export",
