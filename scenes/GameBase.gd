@@ -21,8 +21,7 @@ var _active_touches: Dictionary = {}
 var _last_pinch_distance: float = 0.0
 var elapsed_time: float = 0.0
 var _timer_label: Label = null
-var _timer_margin: MarginContainer = null
-var _menu_margin: MarginContainer = null
+var _hud_margin: MarginContainer = null
 var _menu_backdrop: Control = null
 var _menu_panel: PanelContainer = null
 var _menu_sound_btn: Button = null
@@ -51,7 +50,6 @@ func _ready():
 		
 	self.game_start_time = Time.get_unix_time_from_system()
 	setup_timer_ui()
-	setup_game_menu_ui()
 	if get_viewport() != null and not get_viewport().size_changed.is_connected(_apply_hud_safe_margins):
 		get_viewport().size_changed.connect(_apply_hud_safe_margins)
 	var d = Globals.game_data
@@ -488,16 +486,13 @@ func _get_hud_safe_margins() -> Dictionary:
 	}
 
 
-## Updates safe inset margins for both the top-left menu button and the top-right timer HUD.
+## Updates safe inset margins for the unified top-right HUD (clock + burger menu).
 ## @return void
 func _apply_hud_safe_margins() -> void:
 	var margins: Dictionary = _get_hud_safe_margins()
-	if _timer_margin != null:
-		_timer_margin.add_theme_constant_override("margin_top", margins["top"])
-		_timer_margin.add_theme_constant_override("margin_right", margins["right"])
-	if _menu_margin != null:
-		_menu_margin.add_theme_constant_override("margin_top", margins["top"])
-		_menu_margin.add_theme_constant_override("margin_left", margins["left"])
+	if _hud_margin != null:
+		_hud_margin.add_theme_constant_override("margin_top", margins["top"])
+		_hud_margin.add_theme_constant_override("margin_right", margins["right"])
 
 
 ## Creates a reusable dark translucent HUD StyleBoxFlat with golden border matching the board HUD theme.
@@ -524,101 +519,15 @@ func _create_hud_panel_style(radius: int = 8, pad_x: int = 12, pad_y: int = 6) -
 	return panel_style
 
 
-## Constructs top-right HUD timer panel container displaying accumulated match duration.
-func setup_timer_ui() -> void:
-	if has_node("TimerHUD"):
-		return
-		
-	var canvas = CanvasLayer.new()
-	canvas.name = "TimerHUD"
-	canvas.layer = 10
-	add_child(canvas)
-	
-	_timer_margin = MarginContainer.new()
-	_timer_margin.set_anchors_preset(Control.PRESET_TOP_RIGHT)
-	_timer_margin.anchor_left = 1.0
-	_timer_margin.anchor_right = 1.0
-	_timer_margin.anchor_top = 0.0
-	_timer_margin.anchor_bottom = 0.0
-	_timer_margin.grow_horizontal = Control.GROW_DIRECTION_BEGIN
-	canvas.add_child(_timer_margin)
-	
-	var panel = PanelContainer.new()
-	panel.add_theme_stylebox_override("panel", _create_hud_panel_style(8, 12, 6))
-	_timer_margin.add_child(panel)
-	
-	var hbox = HBoxContainer.new()
-	hbox.add_theme_constant_override("separation", 8)
-	hbox.alignment = BoxContainer.ALIGNMENT_CENTER
-	panel.add_child(hbox)
-	
-	# Draw a crisp vector clock icon instead of a system emoji to ensure consistent rendering on all platforms
-	hbox.add_child(_create_clock_icon())
-	
-	_timer_label = Label.new()
-	_timer_label.text = "00:00"
-	_timer_label.add_theme_font_size_override("font_size", 18)
-	_timer_label.add_theme_color_override("font_color", Color(1.0, 0.92, 0.65))
-	hbox.add_child(_timer_label)
-
-	_apply_hud_safe_margins()
-
-
-## Creates a crisp vector-drawn clock icon Control (no emoji font dependency).
-## @return Control node that renders a golden clock icon.
-func _create_clock_icon() -> Control:
-	var icon = Control.new()
-	icon.custom_minimum_size = Vector2(20, 20)
-	icon.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	icon.draw.connect(func():
-		var col: Color = Color(1.0, 0.92, 0.65)
-		var center: Vector2 = Vector2(10.0, 11.0)
-		var radius: float = 7.5
-		# Outer clock bezel
-		icon.draw_arc(center, radius, 0.0, TAU, 28, col, 1.8, true)
-		# Top stopwatch crown
-		icon.draw_line(Vector2(7.5, 1.8), Vector2(12.5, 1.8), col, 1.8, true)
-		icon.draw_line(Vector2(10.0, 1.8), Vector2(10.0, 3.5), col, 1.6, true)
-		# Clock hands (12 o'clock and 2:30)
-		icon.draw_line(center, center + Vector2(0.0, -4.5), col, 1.8, true)
-		icon.draw_line(center, center + Vector2(3.6, 1.6), col, 1.6, true)
-	)
-	return icon
-
-
-## Creates a crisp vector-drawn 3-bar hamburger icon Control (no Unicode glyph dependency).
-## @return Control node that renders three centered golden horizontal bars.
-func _create_burger_icon() -> Control:
-	var icon = Control.new()
-	icon.set_anchors_preset(Control.PRESET_FULL_RECT)
-	icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	icon.draw.connect(func():
-		var col: Color = Color(1.0, 0.92, 0.65)
-		var w: float = icon.size.x
-		var h: float = icon.size.y
-		var bar_w: float = 22.0
-		var bar_h: float = 2.8
-		var gap: float = 6.2
-		var x0: float = (w - bar_w) * 0.5
-		var cy: float = h * 0.5
-		# Draw top, middle, and bottom rounded bars
-		for offset_y in [-gap, 0.0, gap]:
-			var rect = Rect2(x0, cy + offset_y - bar_h * 0.5, bar_w, bar_h)
-			icon.draw_rect(rect, col, true)
-	)
-	return icon
-
-
-## Constructs top-left in-game burger menu button and collapsible touch-friendly dropdown menu.
-## Provides quick access to Zoom, Default view, Sound, Automatic dice, Full screen, and Back to menu.
+## Constructs the unified top-right HUD containing the match timer and collapsible burger menu side by side.
+## Uses safe-area margins so both controls remain comfortably inward from screen edges and notches.
 ## @return void
-func setup_game_menu_ui() -> void:
-	if has_node("GameMenuHUD"):
+func setup_timer_ui() -> void:
+	if has_node("GameHUD"):
 		return
 
 	var canvas = CanvasLayer.new()
-	canvas.name = "GameMenuHUD"
+	canvas.name = "GameHUD"
 	canvas.layer = 15
 	add_child(canvas)
 
@@ -631,25 +540,51 @@ func setup_game_menu_ui() -> void:
 	_menu_backdrop.gui_input.connect(_on_menu_backdrop_gui_input)
 	canvas.add_child(_menu_backdrop)
 
-	# Top-left safe-area margin container holding the burger button and dropdown panel
-	_menu_margin = MarginContainer.new()
-	_menu_margin.set_anchors_preset(Control.PRESET_TOP_LEFT)
-	_menu_margin.anchor_left = 0.0
-	_menu_margin.anchor_right = 0.0
-	_menu_margin.anchor_top = 0.0
-	_menu_margin.anchor_bottom = 0.0
-	canvas.add_child(_menu_margin)
+	# Single top-right safe-area container grouping clock + burger button and dropdown below them
+	_hud_margin = MarginContainer.new()
+	_hud_margin.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+	_hud_margin.anchor_left = 1.0
+	_hud_margin.anchor_right = 1.0
+	_hud_margin.anchor_top = 0.0
+	_hud_margin.anchor_bottom = 0.0
+	_hud_margin.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	canvas.add_child(_hud_margin)
 
 	var root_vbox = VBoxContainer.new()
 	root_vbox.add_theme_constant_override("separation", 8)
-	_menu_margin.add_child(root_vbox)
+	_hud_margin.add_child(root_vbox)
 
-	# Compact burger button matching the dark-and-gold HUD aesthetic with vector-drawn icon
+	# Top bar row: [ Clock ] [ Burger ] aligned together on the right
+	var top_bar_hbox = HBoxContainer.new()
+	top_bar_hbox.add_theme_constant_override("separation", 10)
+	top_bar_hbox.alignment = BoxContainer.ALIGNMENT_END
+	root_vbox.add_child(top_bar_hbox)
+
+	# Timer pill container
+	var timer_panel = PanelContainer.new()
+	timer_panel.custom_minimum_size = Vector2(0, 42)
+	timer_panel.add_theme_stylebox_override("panel", _create_hud_panel_style(8, 12, 6))
+	top_bar_hbox.add_child(timer_panel)
+
+	var timer_hbox = HBoxContainer.new()
+	timer_hbox.add_theme_constant_override("separation", 8)
+	timer_hbox.alignment = BoxContainer.ALIGNMENT_CENTER
+	timer_panel.add_child(timer_hbox)
+
+	# Draw a crisp vector clock icon instead of a system emoji to ensure consistent rendering on all platforms
+	timer_hbox.add_child(_create_clock_icon())
+
+	_timer_label = Label.new()
+	_timer_label.text = "00:00"
+	_timer_label.add_theme_font_size_override("font_size", 18)
+	_timer_label.add_theme_color_override("font_color", Color(1.0, 0.92, 0.65))
+	timer_hbox.add_child(_timer_label)
+
+	# Compact burger button placed right next to the timer
 	var burger_btn = Button.new()
 	burger_btn.name = "BurgerButton"
 	burger_btn.text = ""
 	burger_btn.custom_minimum_size = Vector2(46, 42)
-	burger_btn.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	burger_btn.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	burger_btn.add_theme_stylebox_override("normal", _create_hud_panel_style(8, 10, 4))
 	var hover_style = _create_hud_panel_style(8, 10, 4)
@@ -658,12 +593,13 @@ func setup_game_menu_ui() -> void:
 	burger_btn.add_theme_stylebox_override("pressed", hover_style)
 	burger_btn.pressed.connect(_on_burger_button_pressed)
 	burger_btn.add_child(_create_burger_icon())
-	root_vbox.add_child(burger_btn)
+	top_bar_hbox.add_child(burger_btn)
 
-	# Collapsible dropdown menu panel
+	# Collapsible dropdown menu panel aligned to the right under the top bar
 	_menu_panel = PanelContainer.new()
 	_menu_panel.name = "MenuPanel"
 	_menu_panel.visible = false
+	_menu_panel.size_flags_horizontal = Control.SIZE_SHRINK_END
 	_menu_panel.add_theme_stylebox_override("panel", _create_hud_panel_style(10, 12, 10))
 	root_vbox.add_child(_menu_panel)
 
@@ -718,6 +654,52 @@ func setup_game_menu_ui() -> void:
 
 	_refresh_game_menu_labels()
 	_apply_hud_safe_margins()
+
+
+## Creates a crisp vector-drawn clock icon Control (no emoji font dependency).
+## @return Control node that renders a golden clock icon.
+func _create_clock_icon() -> Control:
+	var icon = Control.new()
+	icon.custom_minimum_size = Vector2(20, 20)
+	icon.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	icon.draw.connect(func():
+		var col: Color = Color(1.0, 0.92, 0.65)
+		var center: Vector2 = Vector2(10.0, 11.0)
+		var radius: float = 7.5
+		# Outer clock bezel
+		icon.draw_arc(center, radius, 0.0, TAU, 28, col, 1.8, true)
+		# Top stopwatch crown
+		icon.draw_line(Vector2(7.5, 1.8), Vector2(12.5, 1.8), col, 1.8, true)
+		icon.draw_line(Vector2(10.0, 1.8), Vector2(10.0, 3.5), col, 1.6, true)
+		# Clock hands (12 o'clock and 2:30)
+		icon.draw_line(center, center + Vector2(0.0, -4.5), col, 1.8, true)
+		icon.draw_line(center, center + Vector2(3.6, 1.6), col, 1.6, true)
+	)
+	return icon
+
+
+## Creates a crisp vector-drawn 3-bar hamburger icon Control (no Unicode glyph dependency).
+## @return Control node that renders three centered golden horizontal bars.
+func _create_burger_icon() -> Control:
+	var icon = Control.new()
+	icon.set_anchors_preset(Control.PRESET_FULL_RECT)
+	icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	icon.draw.connect(func():
+		var col: Color = Color(1.0, 0.92, 0.65)
+		var w: float = icon.size.x
+		var h: float = icon.size.y
+		var bar_w: float = 22.0
+		var bar_h: float = 2.8
+		var gap: float = 6.2
+		var x0: float = (w - bar_w) * 0.5
+		var cy: float = h * 0.5
+		# Draw top, middle, and bottom rounded bars
+		for offset_y in [-gap, 0.0, gap]:
+			var rect = Rect2(x0, cy + offset_y - bar_h * 0.5, bar_w, bar_h)
+			icon.draw_rect(rect, col, true)
+	)
+	return icon
 
 
 ## Helper building a styled touch-friendly button for the in-game dropdown menu.

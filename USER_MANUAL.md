@@ -154,7 +154,7 @@ Access the **Credits** screen (`Credits`) from the main menu:
 ### 📱 Android Controls (Touch & Mobile Gestures)
 
 - **In-Game Menu Button (`☰`) & Safe-Area HUD:**
-  - Located in the top-left corner (paired with the top-right match timer), both positioned with safe inset margins (`DisplayServer.get_display_safe_area()`) so rounded corners and camera notches never clip them.
+  - Grouped together with the match timer in the top-right corner with safe inset margins (`DisplayServer.get_display_safe_area()`) so rounded corners and camera notches never clip them.
   - Opens a touch-friendly dropdown menu with **Zoom Out / Zoom In**, **Default view**, **Sound ON / OFF**, **Automatic dice ON / OFF**, **Full screen ON / OFF**, and **Back to Main Menu**.
 - **Touch Gestures:**
   - **Tap Screen:** Roll 3D dice or select highlighted piece to move.

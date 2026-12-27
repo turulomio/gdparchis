@@ -113,7 +113,7 @@ Con tu teléfono conectado por USB y `adb` activo, Godot mostrará un icono de A
 
 ## 7. Controles Táctiles e Interfaz Adaptada a Móviles
 
-* **Márgenes Seguros (Display Cutouts / Esquinas Redondeadas):** Tanto el botón de menú desplegable (`☰`, esquina superior izquierda) como el reloj de partida (`⏱️`, esquina superior derecha) calculan márgenes interiores automáticos a partir de `DisplayServer.get_display_safe_area()` (con un mínimo de `56px` laterales y `24px` superior) para evitar recortes en cámaras frontales (*notches*) y pantallas con bordes curvos.
+* **Márgenes Seguros (Display Cutouts / Esquinas Redondeadas):** El reloj de partida (`⏱️`) y el botón de menú desplegable (`☰`) van agrupados juntos en la esquina superior derecha con márgenes interiores automáticos a partir de `DisplayServer.get_display_safe_area()` (con un mínimo de `56px` a la derecha y `24px` arriba) para evitar recortes en cámaras frontales (*notches*) y pantallas con bordes curvos.
 * **Menú Desplegable en Partida (`☰`):** Permite acceder cómodamente con un toque a **Acercar / Alejar (Zoom)**, **Vista por defecto**, **Sonido ON/OFF**, **Dado automático ON/OFF**, **Pantalla completa ON/OFF** y **Volver al menú principal**.
 * **Gestos Táctiles:**
   * **Toque simple:** Tirar dado o mover ficha.
