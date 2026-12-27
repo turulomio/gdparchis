@@ -108,3 +108,17 @@ waydroid app install dist/Android/gdparchis-0.9.99.apk
 
 ### Método C: Despliegue Directo de un Clic desde Godot Editor
 Con tu teléfono conectado por USB y `adb` activo, Godot mostrará un icono de Android en la esquina superior derecha del editor. Al hacer clic, Godot compilará, enviará e iniciará el juego automáticamente en el dispositivo mostrando la consola de depuración en vivo.
+
+---
+
+## 7. Controles Táctiles e Interfaz Adaptada a Móviles
+
+* **Márgenes Seguros (Display Cutouts / Esquinas Redondeadas):** El reloj de partida (`⏱️`) y el botón de menú desplegable (`☰`) van agrupados juntos en la esquina superior derecha con márgenes interiores automáticos a partir de `DisplayServer.get_display_safe_area()` (con un mínimo de `56px` a la derecha y `24px` arriba) para evitar recortes en cámaras frontales (*notches*) y pantallas con bordes curvos.
+* **Menú Desplegable en Partida (`☰`):** Permite acceder cómodamente con un toque a **Acercar / Alejar (Zoom)**, **Vista por defecto**, **Sonido ON/OFF**, **Dado automático ON/OFF**, **Pantalla completa ON/OFF** y **Volver al menú principal**.
+* **Gestos Táctiles:**
+  * **Toque simple:** Tirar dado o mover ficha.
+  * **Arrastre con 1 dedo:** Rotar la cámara 3D alrededor del tablero.
+  * **Pellizco con 2 dedos (*Pinch-to-Zoom*):** Acercar y alejar la cámara 3D de forma fluida.
+  * **Pulsación prolongada ($\ge 0.4\text{s}$) sobre ficha/dado:** Muestra el popup de detalles.
+  * **Pulsación prolongada ($\ge 0.4\text{s}$) sobre el fondo:** Abre el menú desplegable (`☰`) como atajo rápido.
+* **Calidad de Sombras en Móvil (`project.godot`):** Se configuran explícitamente los overrides `.mobile` (`directional_shadow/size.mobile=4096`, `soft_shadow_filter_quality.mobile=2`, `msaa_3d.mobile=2`) y se activa `SHADOW_ORTHOGONAL` únicamente en móvil en tiempo de ejecución (`GameBase.gd` / `GameDiceStartBase.gd`), dejando el renderizado de escritorio intacto.

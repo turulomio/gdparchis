@@ -153,11 +153,15 @@ Access the **Credits** screen (`Credits`) from the main menu:
 
 ### 📱 Android Controls (Touch & Mobile Gestures)
 
+- **In-Game Menu Button (`☰`) & Safe-Area HUD:**
+  - Grouped together with the match timer in the top-right corner with safe inset margins (`DisplayServer.get_display_safe_area()`) so rounded corners and camera notches never clip them.
+  - Opens a touch-friendly dropdown menu with **Zoom Out / Zoom In**, **Default view**, **Sound ON / OFF**, **Automatic dice ON / OFF**, **Full screen ON / OFF**, and **Back to Main Menu**.
 - **Touch Gestures:**
   - **Tap Screen:** Roll 3D dice or select highlighted piece to move.
-  - **Touch Drag:** Rotate and orbit 3D board camera in spherical coordinates.
+  - **Touch Drag (1 Finger):** Rotate and orbit 3D board camera in spherical coordinates.
+  - **Pinch-to-Zoom (2 Fingers):** Spread or pinch two fingers to zoom the 3D board camera in or out smoothly.
   - **Long Press on Piece / Dice ($\ge$ 0.4s):** Open detailed information popup for targeted piece or dice (showing player name, piece index, square ID & type, threats received, threats generated, and turn evaluation).
-  - **Long Press on Background ($\ge$ 0.4s):** Toggle Sound ON / OFF with floating status text (`S` Key emulation).
+  - **Long Press on Background ($\ge$ 0.4s):** Opens the in-game menu (`☰`) as a quick shortcut.
   - **Android Back Button / Gesture:** Return to Main Menu or exit game (`Esc` Key emulation).
   - **Native Fullscreen:** Android builds run full-screen natively.
 
