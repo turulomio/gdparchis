@@ -154,15 +154,30 @@ size_flags_vertical = 4
 
 [node name="Version" type="Label" parent="UI/Control/MarginContainer/VBoxContainer2/HBoxContainer"]
 layout_mode = 2
+mouse_filter = 0
+mouse_default_cursor_shape = 2
 theme = ExtResource("3")
 vertical_alignment = 1
 
 [node name="UpdateStatus" type="Label" parent="UI/Control/MarginContainer/VBoxContainer2/HBoxContainer"]
 layout_mode = 2
-size_flags_horizontal = 3
 theme = ExtResource("3")
 vertical_alignment = 1
 mouse_filter = 0
+
+[node name="CheckUpdatesButton" type="Button" parent="UI/Control/MarginContainer/VBoxContainer2/HBoxContainer"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+size_flags_vertical = 4
+tooltip_text = "Check for updates"
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 22
+text = "↻"
+flat = true
+
+[node name="Spacer" type="Control" parent="UI/Control/MarginContainer/VBoxContainer2/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
 
 [node name="Github" type="TextureRect" parent="UI/Control/MarginContainer/VBoxContainer2/HBoxContainer"]
 custom_minimum_size = Vector2(35, 35)
@@ -200,6 +215,8 @@ volume_db = -6.0
 [connection signal="pressed" from="UI/Control/MarginContainer/VBoxContainer2/VBoxContainer/Options" to="." method="_on_Options_pressed"]
 [connection signal="pressed" from="UI/Control/MarginContainer/VBoxContainer2/VBoxContainer/Credits" to="." method="_on_Credits_pressed"]
 [connection signal="pressed" from="UI/Control/MarginContainer/VBoxContainer2/VBoxContainer/Exit" to="." method="_on_Exit_pressed"]
+[connection signal="gui_input" from="UI/Control/MarginContainer/VBoxContainer2/HBoxContainer/Version" to="." method="_on_Version_gui_input"]
 [connection signal="gui_input" from="UI/Control/MarginContainer/VBoxContainer2/HBoxContainer/UpdateStatus" to="." method="_on_UpdateStatus_gui_input"]
+[connection signal="pressed" from="UI/Control/MarginContainer/VBoxContainer2/HBoxContainer/CheckUpdatesButton" to="." method="_on_CheckUpdatesButton_pressed"]
 [connection signal="gui_input" from="UI/Control/MarginContainer/VBoxContainer2/HBoxContainer/Github" to="." method="_on_Github_gui_input"]
 [connection signal="file_selected" from="FileDialog" to="." method="_on_FileDialog_file_selected"]

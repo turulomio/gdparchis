@@ -5,6 +5,7 @@ extends Node3D
 
 var http_request: HTTPRequest
 var latest_release_url: String = "https://github.com/turulomio/gdparchis/releases"
+var has_newer_version: bool = false
 var rotation_speed: float = 1.2
 
 
@@ -42,6 +43,10 @@ func _ready() -> void:
 	var ver_label = find_child("Version", true, false)
 	if ver_label:
 		ver_label.text = tr(" Version: {0}").format([Globals.VERSION]) + " - "
+
+	var check_btn = find_child("CheckUpdatesButton", true, false)
+	if check_btn:
+		check_btn.tooltip_text = tr("Check for updates")
 		
 	var file_dlg = find_child("FileDialog", true, false)
 	if file_dlg:
@@ -168,29 +173,43 @@ func _process(delta: float) -> void:
 
 
 ## Initializes HTTPRequest node and sends asynchronous API query to GitHub releases endpoint if not checked recently.
-func check_for_updates() -> void:
+## @param force When true, bypasses the 24-hour cache and forces an immediate network check.
+func check_for_updates(force: bool = false) -> void:
 	var status_label = find_child("UpdateStatus", true, false)
 	if not status_label:
 		return
 
-	# 1. Check if an update check was already performed within the last 24 hours
-	if not Globals.should_check_for_updates():
+	# 1. Check if an update check was already performed within the last 24 hours (unless forced manually)
+	if not force and not Globals.should_check_for_updates():
 		# Restore cached update state instantly without network overhead or UI delays
 		var cached_tag = str(Globals.settings.get("latest_version", ""))
 		var cached_url = str(Globals.settings.get("latest_release_url", "https://github.com/turulomio/gdparchis/releases"))
 		self.latest_release_url = cached_url
 		
 		if cached_tag != "" and Globals.is_newer_version(cached_tag, Globals.VERSION):
+			self.has_newer_version = true
 			status_label.text = tr("New version available: {0}!").format([cached_tag])
 			status_label.add_theme_color_override("font_color", Color(1.0, 0.85, 0.0))
 			status_label.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 		else:
+			self.has_newer_version = false
 			status_label.text = tr("Up to date")
 			status_label.add_theme_color_override("font_color", Color(0.4, 0.9, 0.4))
+			status_label.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 		return
 
-	# 2. Display progress status and dispatch asynchronous HTTP release query
+	# 2. Disable manual check button while request is in flight and clean up any previous HTTPRequest
+	var check_btn = find_child("CheckUpdatesButton", true, false)
+	if check_btn:
+		check_btn.disabled = true
+
+	if http_request != null and is_instance_valid(http_request):
+		http_request.cancel_request()
+		http_request.queue_free()
+
+	# 3. Display progress status and dispatch asynchronous HTTP release query
 	status_label.text = tr("Checking for updates...")
+	status_label.add_theme_color_override("font_color", Color(0.85, 0.85, 0.85))
 	
 	http_request = HTTPRequest.new()
 	add_child(http_request)
@@ -205,6 +224,8 @@ func check_for_updates() -> void:
 	if err != OK:
 		status_label.text = tr("Could not check for updates")
 		status_label.add_theme_color_override("font_color", Color(0.7, 0.7, 0.7))
+		if check_btn:
+			check_btn.disabled = false
 
 
 ## Callback processing HTTP response from GitHub releases API.
@@ -213,6 +234,11 @@ func check_for_updates() -> void:
 ## @param _headers Array of response headers.
 ## @param body Byte array containing JSON response.
 func _on_update_request_completed(result: int, response_code: int, _headers: PackedStringArray, body: PackedByteArray) -> void:
+	# Re-enable manual check button once request completes
+	var check_btn = find_child("CheckUpdatesButton", true, false)
+	if check_btn:
+		check_btn.disabled = false
+
 	var status_label = find_child("UpdateStatus", true, false)
 	if not status_label:
 		return
@@ -238,12 +264,15 @@ func _on_update_request_completed(result: int, response_code: int, _headers: Pac
 	
 	# 4. Compare release version against local version and format status label
 	if Globals.is_newer_version(tag_name, Globals.VERSION):
+		self.has_newer_version = true
 		status_label.text = tr("New version available: {0}!").format([tag_name])
 		status_label.add_theme_color_override("font_color", Color(1.0, 0.85, 0.0))
 		status_label.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	else:
+		self.has_newer_version = false
 		status_label.text = tr("Up to date")
 		status_label.add_theme_color_override("font_color", Color(0.4, 0.9, 0.4))
+		status_label.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 		
 	# 5. Persist timestamp and latest release metadata to user configuration settings
 	if Globals.settings != null and Globals.settings is Dictionary:
@@ -253,11 +282,36 @@ func _on_update_request_completed(result: int, response_code: int, _headers: Pac
 		Globals.save_settings()
 
 
+## Returns the GitHub release URL corresponding to the currently installed game version.
+## @return Release tag URL string for Globals.VERSION.
+func _current_version_release_url() -> String:
+	return "https://github.com/turulomio/gdparchis/releases/tag/" + Globals.VERSION
+
+
+## GUI input callback handling clicks on the Version label, opening the current game version release page.
+## @param _event InputEvent object.
+func _on_Version_gui_input(_event: InputEvent) -> void:
+	if _event.is_action_pressed("left_click"):
+		_play_click()
+		OS.shell_open(_current_version_release_url())
+
+
 ## GUI input callback handling clicks on center-bottom UpdateStatus label.
+## Opens the newer release URL if an update is available, or the current game version release otherwise.
 ## @param _event InputEvent object.
 func _on_UpdateStatus_gui_input(_event: InputEvent) -> void:
 	if _event.is_action_pressed("left_click"):
-		OS.shell_open(self.latest_release_url)
+		_play_click()
+		if self.has_newer_version:
+			OS.shell_open(self.latest_release_url)
+		else:
+			OS.shell_open(_current_version_release_url())
+
+
+## Button handler manually triggering an immediate GitHub release check bypassing the 24-hour cache.
+func _on_CheckUpdatesButton_pressed() -> void:
+	_play_click()
+	self.check_for_updates(true)
 
 
 ## Scene exit cleanup callback disconnecting root window resize signal.
