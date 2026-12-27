@@ -25,6 +25,13 @@ func get_target_game_scene_path() -> String:
 ## Node initialization loop. Rolls dice for all active players to decide starting player.
 func _ready():
 	print("LOADING GAMEDICESTART")
+	# Use single orthogonal shadow map exclusively on mobile to prevent pixelated Android shadows
+	if OS.has_feature("mobile") or OS.get_name() in ["Android", "iOS"]:
+		var dir_light: DirectionalLight3D = get_node_or_null("DirectionalLight")
+		if dir_light != null:
+			dir_light.directional_shadow_mode = DirectionalLight3D.SHADOW_ORTHOGONAL
+			dir_light.shadow_blur = 1.5
+
 	var cam = get_node_or_null("Camera")
 	if cam and self.board():
 		self.board().setup_camera_top(cam)

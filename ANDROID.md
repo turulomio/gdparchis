@@ -121,4 +121,4 @@ Con tu teléfono conectado por USB y `adb` activo, Godot mostrará un icono de A
   * **Pellizco con 2 dedos (*Pinch-to-Zoom*):** Acercar y alejar la cámara 3D de forma fluida.
   * **Pulsación prolongada ($\ge 0.4\text{s}$) sobre ficha/dado:** Muestra el popup de detalles.
   * **Pulsación prolongada ($\ge 0.4\text{s}$) sobre el fondo:** Abre el menú desplegable (`☰`) como atajo rápido.
-* **Calidad de Sombras en Móvil (`project.godot`):** Se configuran explícitamente los overrides `.mobile` (`directional_shadow/size.mobile=4096`, `soft_shadow_filter_quality.mobile=2`, `msaa_3d.mobile=2`) junto con `directional_shadow_mode = 0` (Orthogonal) en las escenas de partida para evitar sombras pixeladas en Android.
+* **Calidad de Sombras en Móvil (`project.godot`):** Se configuran explícitamente los overrides `.mobile` (`directional_shadow/size.mobile=4096`, `soft_shadow_filter_quality.mobile=2`, `msaa_3d.mobile=2`) y se activa `SHADOW_ORTHOGONAL` únicamente en móvil en tiempo de ejecución (`GameBase.gd` / `GameDiceStartBase.gd`), dejando el renderizado de escritorio intacto.

@@ -49,6 +49,7 @@ func _ready():
 		Globals.new_game(max_p)
 		
 	self.game_start_time = Time.get_unix_time_from_system()
+	_configure_mobile_shadows()
 	setup_timer_ui()
 	if get_viewport() != null and not get_viewport().size_changed.is_connected(_apply_hud_safe_margins):
 		get_viewport().size_changed.connect(_apply_hud_safe_margins)
@@ -868,6 +869,17 @@ func update_timer_ui() -> void:
 			_timer_label.text = "%02d:%02d:%02d" % [hrs, mins, secs]
 		else:
 			_timer_label.text = "%02d:%02d" % [mins, secs]
+
+
+## Applies mobile-only directional shadow optimization (Orthogonal mode) so Android renders
+## crisp board shadows without affecting desktop PSSM shadow settings.
+## @return void
+func _configure_mobile_shadows() -> void:
+	if OS.has_feature("mobile") or OS.get_name() in ["Android", "iOS"]:
+		var dir_light: DirectionalLight3D = get_node_or_null("DirectionalLight")
+		if dir_light != null:
+			dir_light.directional_shadow_mode = DirectionalLight3D.SHADOW_ORTHOGONAL
+			dir_light.shadow_blur = 1.5
 
 
 ## Virtual method overridden by specialized game variants (Game3, Game4, Game6) for camera preset views.
