@@ -548,13 +548,12 @@ func setup_timer_ui() -> void:
 	_timer_margin.add_child(panel)
 	
 	var hbox = HBoxContainer.new()
-	hbox.add_theme_constant_override("separation", 6)
+	hbox.add_theme_constant_override("separation", 8)
+	hbox.alignment = BoxContainer.ALIGNMENT_CENTER
 	panel.add_child(hbox)
 	
-	var icon_lbl = Label.new()
-	icon_lbl.text = "⏱️"
-	icon_lbl.add_theme_font_size_override("font_size", 16)
-	hbox.add_child(icon_lbl)
+	# Draw a crisp vector clock icon instead of a system emoji to ensure consistent rendering on all platforms
+	hbox.add_child(_create_clock_icon())
 	
 	_timer_label = Label.new()
 	_timer_label.text = "00:00"
@@ -563,6 +562,52 @@ func setup_timer_ui() -> void:
 	hbox.add_child(_timer_label)
 
 	_apply_hud_safe_margins()
+
+
+## Creates a crisp vector-drawn clock icon Control (no emoji font dependency).
+## @return Control node that renders a golden clock icon.
+func _create_clock_icon() -> Control:
+	var icon = Control.new()
+	icon.custom_minimum_size = Vector2(20, 20)
+	icon.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	icon.draw.connect(func():
+		var col: Color = Color(1.0, 0.92, 0.65)
+		var center: Vector2 = Vector2(10.0, 11.0)
+		var radius: float = 7.5
+		# Outer clock bezel
+		icon.draw_arc(center, radius, 0.0, TAU, 28, col, 1.8, true)
+		# Top stopwatch crown
+		icon.draw_line(Vector2(7.5, 1.8), Vector2(12.5, 1.8), col, 1.8, true)
+		icon.draw_line(Vector2(10.0, 1.8), Vector2(10.0, 3.5), col, 1.6, true)
+		# Clock hands (12 o'clock and 2:30)
+		icon.draw_line(center, center + Vector2(0.0, -4.5), col, 1.8, true)
+		icon.draw_line(center, center + Vector2(3.6, 1.6), col, 1.6, true)
+	)
+	return icon
+
+
+## Creates a crisp vector-drawn 3-bar hamburger icon Control (no Unicode glyph dependency).
+## @return Control node that renders three centered golden horizontal bars.
+func _create_burger_icon() -> Control:
+	var icon = Control.new()
+	icon.set_anchors_preset(Control.PRESET_FULL_RECT)
+	icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	icon.draw.connect(func():
+		var col: Color = Color(1.0, 0.92, 0.65)
+		var w: float = icon.size.x
+		var h: float = icon.size.y
+		var bar_w: float = 22.0
+		var bar_h: float = 2.8
+		var gap: float = 6.2
+		var x0: float = (w - bar_w) * 0.5
+		var cy: float = h * 0.5
+		# Draw top, middle, and bottom rounded bars
+		for offset_y in [-gap, 0.0, gap]:
+			var rect = Rect2(x0, cy + offset_y - bar_h * 0.5, bar_w, bar_h)
+			icon.draw_rect(rect, col, true)
+	)
+	return icon
 
 
 ## Constructs top-left in-game burger menu button and collapsible touch-friendly dropdown menu.
@@ -599,21 +644,20 @@ func setup_game_menu_ui() -> void:
 	root_vbox.add_theme_constant_override("separation", 8)
 	_menu_margin.add_child(root_vbox)
 
-	# Compact burger button matching the dark-and-gold HUD aesthetic
+	# Compact burger button matching the dark-and-gold HUD aesthetic with vector-drawn icon
 	var burger_btn = Button.new()
 	burger_btn.name = "BurgerButton"
-	burger_btn.text = "☰"
+	burger_btn.text = ""
 	burger_btn.custom_minimum_size = Vector2(46, 42)
 	burger_btn.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	burger_btn.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	burger_btn.add_theme_font_size_override("font_size", 22)
-	burger_btn.add_theme_color_override("font_color", Color(1.0, 0.92, 0.65))
 	burger_btn.add_theme_stylebox_override("normal", _create_hud_panel_style(8, 10, 4))
 	var hover_style = _create_hud_panel_style(8, 10, 4)
 	hover_style.bg_color = Color(0.14, 0.18, 0.25, 0.94)
 	burger_btn.add_theme_stylebox_override("hover", hover_style)
 	burger_btn.add_theme_stylebox_override("pressed", hover_style)
 	burger_btn.pressed.connect(_on_burger_button_pressed)
+	burger_btn.add_child(_create_burger_icon())
 	root_vbox.add_child(burger_btn)
 
 	# Collapsible dropdown menu panel
@@ -632,7 +676,7 @@ func setup_game_menu_ui() -> void:
 	zoom_hbox.add_theme_constant_override("separation", 8)
 	items_vbox.add_child(zoom_hbox)
 
-	var zoom_out_btn = _create_menu_action_button("−  " + tr("Zoom Out"))
+	var zoom_out_btn = _create_menu_action_button("-  " + tr("Zoom Out"))
 	zoom_out_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	zoom_out_btn.pressed.connect(_on_menu_zoom_out_pressed)
 	zoom_hbox.add_child(zoom_out_btn)
